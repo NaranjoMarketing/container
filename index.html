@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Container - Parrillada Bar</title>
+    <!-- Tailwind CSS para diseño fluido y rápido -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tipografías de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #2d3748; /* gris oscuro para el fondo general en desktop */
+        }
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        .mobile-scroll {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain; /* Evita rebotes incómodos en scroll de móviles */
+        }
+        .banner-clip {
+            clip-path: ellipse(100% 60% at 50% 40%);
+        }
+        .icon-link {
+            background-color: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .icon-link:hover {
+            background-color: rgba(255, 255, 255, 0.22);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+        .icon-link:active {
+            transform: translateY(-1px);
+        }
+        
+        /* Letras blancas, sin contorno y con una sombra negra suave para legibilidad y profundidad */
+        .text-shadow-custom {
+            color: #ffffff;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Estilos para popups/modales interactivos */
+        .modal {
+            display: none; /* Oculto por defecto */
+            position: fixed;
+            z-index: 50;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 20px;
+            width: 100%;
+            max-width: 360px;
+            border-radius: 1.5rem;
+            text-align: center;
+            animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .services-modal-content {
+            background-color: #f9fafb;
+            max-width: 400px;
+            border-radius: 1.5rem;
+            padding: 0;
+            overflow: hidden;
+            text-align: left;
+            border: 2px solid #690000;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .close-button {
+            color: #6b7280;
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 32px;
+            height: 32px;
+            border-radius: 9999px;
+            background-color: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.25s ease-in-out;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            background-color: #d1d5db;
+            color: black;
+            transform: rotate(90deg);
+        }
+        .text-shadow {
+            text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+        }
+    </style>
+</head>
+<body class="min-h-screen sm:flex sm:items-center sm:justify-center py-4 sm:py-8">
+
+    <!-- Contenedor Principal (Tarjeta estilo mockup de app móvil en escritorio con fondo #690000) -->
+    <div class="card-container w-full h-screen sm:max-w-[400px] sm:h-[812px] sm:rounded-[2.5rem] sm:shadow-2xl mx-auto bg-[#690000] overflow-hidden relative border-0 sm:border-[8px] sm:border-neutral-800">
+        
+        <!-- Área Scrolleable interna -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-y-auto mobile-scroll">
+            
+            <!-- Banner Superior / Header -->
+            <div class="h-[40%] relative">
+                <img src="https://i.postimg.cc/fyc5jN4h/Whats-App-Image-2026-05-20-at-7-14-37-PM-(1).jpg" 
+                     alt="Fondo de la parrillada y restaurante" 
+                     class="w-full h-full object-cover banner-clip"
+                     onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80';">
+                
+                <!-- Overlay de gradiente oscuro sobre la imagen para mejor contraste -->
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent banner-clip"></div>
+                
+                <div class="absolute top-10 left-0 right-0 text-center px-4">
+                    <svg class="w-10 h-10 mx-auto text-amber-400 drop-shadow-md mb-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM11 6H13V12H11V6ZM11 14H13V16H11V14Z" />
+                    </svg>
+                    <!-- Títulos con color blanco #FFFFFF, sin contorno y sombra suave negra -->
+                    <h1 class="font-playfair text-[52px] leading-none tracking-wide font-bold text-shadow-custom">EL CONTAINER</h1>
+                    <p class="text-2xl tracking-[0.2em] uppercase font-bold mt-2 text-shadow-custom">Parrillada Bar</p>
+                </div>
+            </div>
+
+            <!-- Contenido Inferior (Sección de presentación y botones) -->
+            <div class="relative px-6 -mt-16 pb-12">
+                
+                <!-- Logo Flotante -->
+                <div class="flex justify-center mb-4">
+                    <div class="relative">
+                        <img src="https://i.postimg.cc/6QPHBcVr/Logo-PNG-sin-fondo-(1).png" 
+                             alt="Logo El Container" 
+                             class="w-28 h-28 rounded-full object-contain p-2 border-4 border-white bg-white shadow-xl"
+                             onerror="this.onerror=null;this.src='https://placehold.co/112x112/c78d8a/FFFFFF?text=Container';">
+                        
+                        <!-- Insignia de Verificación Oficial -->
+                        <div class="absolute bottom-1 right-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 text-blue-500 bg-white rounded-full p-0.5 border-2 border-white shadow-md">
+                                <path fill-rule="evenodd" d="M8.603 3.799A4.49 4.49 0 0112 2.25c1.357 0 2.573.6 3.397 1.549a4.49 4.49 0 013.498 1.307 4.491 4.491 0 011.307 3.497A4.49 4.49 0 0121.75 12c0 1.357-.6 2.573-1.549 3.397a4.49 4.49 0 01-1.307 3.497 4.491 4.491 0 01-3.497 1.307A4.49 4.49 0 0112 21.75a4.49 4.49 0 01-3.397-1.549a4.49 4.49 0 01-3.498-1.306 4.491 4.491 0 01-1.307-3.498A4.49 4.49 0 012.25 12c0-1.357.6-2.573 1.549-3.397a4.49 4.49 0 011.307-3.497 4.491 4.491 0 013.497-1.307zm7.007 6.387a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Textos Principales (Cambio Cócteles -> Ambiente familiar realizado) -->
+                <div class="text-center text-white text-shadow mb-6">
+                    <h2 class="text-2xl font-bold tracking-tight">El Container</h2>
+                    <p class="mt-2 text-sm leading-relaxed opacity-90">
+                        Parrilladas • Cortes Premium<br>
+                        Ambiente familiar • Eventos Especiales
+                    </p>
+                </div>
+                
+                <!-- Rejilla de Acciones Rápidas (3 Columnas con iconos claros y contrastados) -->
+                <div class="grid grid-cols-3 gap-3 text-center text-white">
+                    
+                    <!-- Botón Carta / Menú (Abre Modal de Servicios) -->
+                    <button id="servicesBtn" class="icon-link rounded-2xl p-3 flex flex-col items-center justify-center space-y-1.5" aria-label="Ver Carta y Menú">
+                        <svg class="w-7 h-7 text-amber-200" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-1.125 0-2.062.938-2.062 2.063v7.5c0 1.125.937 2.063 2.063 2.063h7.5c1.125 0 2.063-.938 2.063-2.063v-7.5c0-1.125-.938-2.063-2.063-2.063H8.25z"></path>
+                        </svg>
+                        <span class="text-xs font-semibold">Carta / Menú</span>
+                    </button>
+
+                    <!-- Botón Llamar (Redirigido a +573203534880) -->
+                    <a href="tel:+573203534880" class="icon-link rounded-2xl p-3 flex flex-col items-center justify-center space-y-1.5" aria-label="Llamar por teléfono">
+                        <svg class="w-7 h-7 text-emerald-200" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                        </svg>
+                        <span class="text-xs font-semibold">Llamar</span>
+                    </a>
+
+                    <!-- Botón WhatsApp (Redirigido a +573203534880 con mensaje elegante solicitando menú) -->
+                    <a href="https://wa.me/573203534880?text=Hola%20El%20Container%2C%20qu%C3%A9%20gusto%20saludarlos.%20Me%20gustar%C3%ADa%20solicitar%20el%20men%C3%BA%20del%20lugar%20para%20conocer%20sus%20deliciosas%20opciones.%20%C2%A1Muchas%20gracias!" target="_blank" rel="noopener" class="icon-link rounded-2xl p-3 flex flex-col items-center justify-center space-y-1.5" aria-label="Enviar WhatsApp">
+                        <svg class="w-7 h-7 text-green-200" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.371-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.296-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                        <span class="text-xs font-semibold">WhatsApp</span>
+                    </a>
+
+                    <!-- Botón Eventos (Reemplaza Facebook - Abre Modal de Eventos Especiales) -->
+                    <button id="eventsBtn" class="icon-link rounded-2xl p-3 flex flex-col items-center justify-center space-y-1.5" aria-label="Ver Eventos Especiales">
+                        <svg class="w-7 h-7 text-sky-200" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z" />
+                        </svg>
+                        <span class="text-xs font-semibold">Eventos</span>
+                    </button>
+
+                    <!-- Botón TikTok (Reemplaza Instagram con link solicitado) -->
+                    <a href="https://www.tiktok.com/@saloonbar2024?_r=1&_t=ZS-96sxeTx9Z5B" target="_blank" rel="noopener" class="icon-link rounded-2xl p-3 flex flex-col items-center justify-center space-y-1.5" aria-label="Ir a TikTok">
+                        <svg class="w-7 h-7 text-pink-200" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.17-2.89-.74-3.94-1.78-.22-.22-.4-.47-.59-.72v7.35c.03 4.14-2.82 8.14-7.01 8.94-4.81.9-9.62-2.31-10.4-7.11-.94-5.6 3.12-10.9 8.76-11.23.07 1.94.13 3.89.19 5.83-.02.01-.03.01-.05.02-2.07-.4-4.07.97-4.32 3.05-.33 2.5 1.78 4.79 4.28 4.46 2.06-.21 3.53-2.12 3.48-4.2V.02z"/>
+                        </svg>
+                        <span class="text-xs font-semibold">TikTok</span>
+                    </a>
+
+                    <!-- Botón Ubicación (Actualizado con link directo de Maps) -->
+                    <a href="https://maps.app.goo.gl/KTswcThsvaassCmm7" target="_blank" rel="noopener" class="icon-link rounded-2xl p-3 flex flex-col items-center justify-center space-y-1.5" aria-label="Ver Ubicación en Google Maps">
+                        <svg class="w-7 h-7 text-rose-200" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <span class="text-xs font-semibold">Ubicación</span>
+                    </a>
+
+                    <!-- Botón Guardar Contacto (vCard dinámico actualizado con nuevo teléfono y web) -->
+                    <a id="saveContact" href="#" class="icon-link rounded-2xl p-3 flex flex-col items-center justify-center space-y-1.5" aria-label="Guardar contacto en el teléfono">
+                        <svg class="w-7 h-7 text-yellow-200" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.5 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" />
+                        </svg>
+                        <span class="text-xs font-semibold">Guardar</span>
+                    </a>
+
+                    <!-- Botón Compartir QR (Abre modal de QR) -->
+                    <button id="shareBtn" class="icon-link rounded-2xl p-3 flex flex-col items-center justify-center space-y-1.5" aria-label="Mostrar Código QR">
+                        <svg class="w-7 h-7 text-sky-200" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-1.036.84-1.875 1.875-1.875h4.5c1.036 0 1.875.84 1.875 1.875v4.5c0 1.036-.84 1.875-1.875 1.875h-4.5A1.875 1.875 0 013.75 9.375v-4.5zM3.75 14.625c0-1.036.84-1.875 1.875-1.875h4.5c1.036 0 1.875.84 1.875 1.875v4.5c0 1.036-.84 1.875-1.875 1.875h-4.5a1.875 1.875 0 01-1.875-1.875v-4.5zM13.5 4.875c0-1.036.84-1.875 1.875-1.875h4.5c1.036 0 1.875.84 1.875 1.875v4.5c0 1.036-.84 1.875-1.875 1.875h-4.5A1.875 1.875 0 0113.5 9.375v-4.5zM13.5 14.625c0-1.036.84-1.875 1.875-1.875h4.5c1.036 0 1.875.84 1.875 1.875v4.5c0 1.036-.84 1.875-1.875 1.875h-4.5a1.875 1.875 0 01-1.875-1.875v-4.5z" />
+                        </svg>
+                        <span class="text-xs font-semibold">Código QR</span>
+                    </button>
+
+                    <!-- Botón Página WEB (Reemplaza Correo con link solicitado) -->
+                    <a href="https://iniridacomercial.carrd.co/" target="_blank" rel="noopener" class="icon-link rounded-2xl p-3 flex flex-col items-center justify-center space-y-1.5" aria-label="Visitar nuestra Página Web">
+                        <svg class="w-7 h-7 text-purple-200" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9s2.015-9 4.5-9m0 18c-1.105 0-2-.895-2-2V4c0-1.105.895-2 2-2M3.284 14.253a9.004 9.004 0 0 1 17.432 0M14.253 3.284a9.004 9.004 0 0 1 0 17.432M3.284 9.747a9.004 9.004 0 0 1 17.432 0M14.253 20.716a9.004 9.004 0 0 1 0-17.432" />
+                        </svg>
+                        <span class="text-xs font-semibold">Pagina WEB</span>
+                    </a>
+                </div>
+                
+                <!-- Mensaje de Cierre y Enlace de instalación -->
+                <div class="mt-8 text-center">
+                    <p class="text-white text-base font-playfair italic opacity-95 tracking-wide mb-3">“Un espacio para disfrutar”</p>
+                    <button id="installTextBtn" class="text-white text-xs font-medium underline opacity-85 hover:opacity-100 transition-opacity focus:outline-none">
+                        ¿Cómo instalar en mi móvil?
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Compartir / QR -->
+    <div id="qrModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+        <div class="modal-content p-0 overflow-hidden border-2 border-[#690000]">
+            <span class="close-button" id="closeQrModal" aria-label="Cerrar modal">&times;</span>
+            <div class="p-6 bg-gradient-to-b from-[#f3e6e5] to-white">
+                <h3 id="qrModalTitle" class="text-2xl font-bold text-[#690000] text-center font-playfair px-6">Comparte el Sitio</h3>
+            </div>
+            <div class="p-6 pt-4 text-center">
+                <img id="qrCode" src="" alt="[Código QR]" class="mx-auto mb-4 p-1 bg-white border-4 border-[#e7c6c4] rounded-xl shadow-md transition-all">
+                <p class="text-gray-600 text-sm">Escanea el código para abrir la tarjeta de El Container de forma instantánea.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Instalar (Instrucciones) -->
+    <div id="installModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+        <div class="modal-content p-0 overflow-hidden border-2 border-[#690000]">
+            <span class="close-button" id="closeInstallModal" aria-label="Cerrar modal">&times;</span>
+            <div class="p-6 bg-gradient-to-b from-[#f3e6e5] to-white">
+                <h3 id="installModalTitle" class="text-2xl font-bold text-[#690000] text-center font-playfair px-6">Acceso Directo</h3>
+                <p class="text-center text-gray-600 mt-2 text-sm">¡Ten nuestra carta siempre a mano! Sigue estos simples pasos:</p>
+            </div>
+            <div class="p-6 text-left text-sm text-gray-700 space-y-6 max-h-[350px] overflow-y-auto">
+                <div>
+                    <h4 class="font-bold text-base text-[#690000]">Para iPhone (Safari)</h4>
+                    <p class="mt-2 flex items-center">
+                        <span class="bg-[#f3e6e5] text-[#690000] font-bold rounded-full w-6 h-6 flex items-center justify-center mr-3 shrink-0">1</span>
+                        <span>Toca el ícono de 
+                            <span class="font-semibold text-[#690000] inline-flex items-center ml-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mr-1 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
+                                Compartir
+                            </span>.
+                        </span>
+                    </p>
+                    <p class="mt-2 flex items-center">
+                         <span class="bg-[#f3e6e5] text-[#690000] font-bold rounded-full w-6 h-6 flex items-center justify-center mr-3 shrink-0">2</span>
+                        <span>Busca y selecciona <b class="font-semibold text-[#690000]">"Agregar a inicio"</b>.</span>
+                    </p>
+                </div>
+                <div class="border-t pt-4">
+                    <h4 class="font-bold text-base text-[#690000]">Para Android (Chrome)</h4>
+                    <p class="mt-2 flex items-center">
+                         <span class="bg-[#f3e6e5] text-[#690000] font-bold rounded-full w-6 h-6 flex items-center justify-center mr-3 shrink-0">1</span>
+                        <span>Toca el menú de 
+                            <span class="font-semibold text-[#690000] inline-flex items-center ml-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mr-1 inline" viewBox="0 0 20 20" fill="currentColor"><path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"></path></svg>
+                                tres puntos
+                            </span>.
+                        </span>
+                    </p>
+                    <p class="mt-2 flex items-center">
+                         <span class="bg-[#f3e6e5] text-[#690000] font-bold rounded-full w-6 h-6 flex items-center justify-center mr-3 shrink-0">2</span>
+                        <span>Elige <b class="font-semibold text-[#690000]">"Instalar aplicación"</b> o <b class="font-semibold text-[#690000]">"Agregar a pantalla principal"</b>.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Servicios - Carta & Menú Gastronómica (11 Items individuales + CTA WhatsApp) -->
+    <div id="servicesModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="servicesModalTitle">
+        <div class="modal-content services-modal-content relative">
+            <span class="close-button" id="closeServicesModal" aria-label="Cerrar modal">&times;</span>
+            <div class="p-6 bg-gradient-to-b from-[#f3e6e5] to-white">
+                 <h2 id="servicesModalTitle" class="text-2xl font-bold text-[#690000] text-center font-playfair px-10">Carta & Menú</h2>
+                 <p class="text-center text-gray-600 mt-1 text-sm">El auténtico sabor del fuego y las mejores opciones.</p>
+            </div>
+            
+            <!-- Items de la Carta (Contenedor Scrolleable con los 11 productos solicitados) -->
+            <div class="p-5 h-[340px] overflow-y-auto space-y-4 bg-white">
+                
+                <!-- 1. Perritos calientes -->
+                <div class="flex items-start space-x-3 p-2 rounded-xl hover:bg-gray-50 transition-colors">
+                    <span class="text-2xl mt-1 shrink-0">🌭</span>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm">Perritos calientes</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">Con salchicha premium, queso fundido, ripio de papa y las exclusivas salsas de la casa.</p>
+                    </div>
+                </div>
+
+                <!-- 2. Brochetas mixtas -->
+                <div class="flex items-start space-x-3 p-2 rounded-xl hover:bg-gray-50 transition-colors">
+                    <span class="text-2xl mt-1 shrink-0">🍢</span>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm">Brochetas mixtas</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">Dados tiernos de res y pollo acompañados de cebolla asada y pimentones dulces de la huerta.</p>
+                    </div>
+                </div>
+
+                <!-- 3. Marranitos -->
+                <div class="flex items-start space-x-3 p-2 rounded-xl hover:bg-gray-50 transition-colors">
+                    <span class="text-2xl mt-1 shrink-0">🥓</span>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm">Marranitos</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">Plátano maduro asado y relleno de crujiente chicharrón triturado y abundante queso fundido.</p>
+                    </div>
+                </div>
+
+                <!-- 4. Dulce tentación Piña -->
+                <div class="flex items-start space-x-3 p-2 rounded-xl hover:bg-gray-50 transition-colors">
+                    <span class="text-2xl mt-1 shrink-0">🍍</span>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm">Dulce tentación Piña</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">Deliciosas rodajas de piña doradas al fuego con azúcar morena y un toque dulce irresistible.</p>
+                    </div>
+                </div>
+
+                <!-- 5. Chunchulla -->
+                <div class="flex items-start space-x-3 p-2 rounded-xl hover:bg-gray-50 transition-colors">
+                    <span class="text-2xl mt-1 shrink-0">🍖</span>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm">Chunchulla</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">Chunchulla crocante y bien sazonada, dorada lentamente sobre las brasas ardientes.</p>
+                    </div>
+                </div>
+
+                <!-- 6. Tacos -->
+                <div class="flex items-start space-x-3 p-2 rounded-xl hover:bg-gray-50 transition-colors">
+                    <span class="text-2xl mt-1 shrink-0">🌮</span>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm">Tacos</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">Deliciosas tortillas mexicanas rellenas con carne parrillada, cilantro fresco y cebolla picada.</p>
+                    </div>
+                </div>
+
+                <!-- 7. Hamburguesa texmex -->
+                <div class="flex items-start space-x-3 p-2 rounded-xl hover:bg-gray-50 transition-colors">
+                    <span class="text-2xl mt-1 shrink-0">🍔</span>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm">Hamburguesa texmex</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">Carne de res seleccionada, chile jalapeño, guacamole fresco, nachos crujientes y queso cheddar.</p>
+                    </div>
+                </div>
+
+                <!-- 8. Sandwich tipo zambo -->
+                <div class="flex items-start space-x-3 p-2 rounded-xl hover:bg-gray-50 transition-colors">
+                    <span class="text-2xl mt-1 shrink-0">🥪</span>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm">Sandwich tipo zambo</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">Pan artesanal crujiente relleno de jugoso filete de carne, vegetales frescos y aderezo especial.</p>
+                    </div>
+                </div>
+
+                <!-- 9. Punta de anca -->
+                <div class="flex items-start space-x-3 p-2 rounded-xl hover:bg-gray-50 transition-colors">
+                    <span class="text-2xl mt-1 shrink-0">🥩</span>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm">Punta de anca</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">Exclusivo corte premium madurado, asado al punto ideal para conservar su ternura y jugosidad.</p>
+                    </div>
+                </div>
+
+                <!-- 10. Churrasco -->
+                <div class="flex items-start space-x-3 p-2 rounded-xl hover:bg-gray-50 transition-colors">
+                    <span class="text-2xl mt-1 shrink-0">🥩</span>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm">Churrasco</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">Filete de res asado de corte mariposa, salpimentado y servido con chimichurri casero artesanal.</p>
+                    </div>
+                </div>
+
+                <!-- 11. Picadas -->
+                <div class="flex items-start space-x-3 p-2 rounded-xl hover:bg-gray-50 transition-colors">
+                    <span class="text-2xl mt-1 shrink-0">🍽️</span>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm">Picadas</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">Mezcla generosa de carnes, chorizos, papitas criollas, arepas y maduritos para compartir entre amigos.</p>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <!-- Pie del Modal con Acción de "PIDE YA" en WhatsApp -->
+            <div class="p-5 bg-gray-50 border-t">
+                <a href="https://wa.me/573203534880?text=Hola%20El%20Container%2C%20me%20gustar%C3%ADa%20realizar%20un%20pedido%20de%20los%20siguientes%20platos%20de%20su%20men%C3%BA%3A%20%5BEscribe%20aqu%C3%AD%20tu%20pedido%5D.%20Quedo%20atento%20para%20coordinar%20la%20entrega%20y%20el%20pago.%20%C2%A1Muchas%20gracias!" target="_blank" rel="noopener" class="block w-full text-center bg-[#690000] hover:bg-[#520000] text-white font-bold py-3.5 rounded-xl active:bg-[#400000] transition-colors shadow-md text-sm uppercase tracking-wider">
+                    🍽️ PIDE YA
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Eventos Especiales (Cumpleaños, Grados, etc.) -->
+    <div id="eventsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="eventsModalTitle">
+        <div class="modal-content services-modal-content relative">
+            <span class="close-button" id="closeEventsModal" aria-label="Cerrar modal">&times;</span>
+            <div class="p-6 bg-gradient-to-b from-[#f3e6e5] to-white">
+                 <h2 id="eventsModalTitle" class="text-2xl font-bold text-[#690000] text-center font-playfair px-10">Eventos Especiales</h2>
+                 <p class="text-center text-gray-600 mt-1 text-sm">Celebra tus mejores momentos con nuestro servicio exclusivo.</p>
+            </div>
+            
+            <!-- Items de Eventos (Contenedor Scrolleable) -->
+            <div class="p-5 h-[320px] overflow-y-auto space-y-4 bg-white">
+                
+                <!-- 1. Cumpleaños -->
+                <div class="flex items-start space-x-3 p-2 rounded-xl hover:bg-gray-50 transition-colors">
+                    <span class="text-2xl mt-1 shrink-0">🎂</span>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm">Cumpleaños</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">Festeja tu día con la mejor parrillada. Te obsequiamos sorpresas y reservamos el espacio perfecto.</p>
+                    </div>
+                </div>
+
+                <!-- 2. Grados -->
+                <div class="flex items-start space-x-3 p-2 rounded-xl hover:bg-gray-50 transition-colors">
+                    <span class="text-2xl mt-1 shrink-0">🎓</span>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm">Grados</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">Celebra tu gran éxito académico con un banquete inolvidable junto a toda tu familia.</p>
+                    </div>
+                </div>
+
+                <!-- 3. Celebraciones empresariales -->
+                <div class="flex items-start space-x-3 p-2 rounded-xl hover:bg-gray-50 transition-colors">
+                    <span class="text-2xl mt-1 shrink-0">👔</span>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm">Celebraciones empresariales</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">Integraciones corporativas, aniversarios y cierres de año con menús de autor diseñados a tu medida.</p>
+                    </div>
+                </div>
+
+                <!-- 4. Reunión de amigos -->
+                <div class="flex items-start space-x-3 p-2 rounded-xl hover:bg-gray-50 transition-colors">
+                    <span class="text-2xl mt-1 shrink-0">🍻</span>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm">Reunión de amigos</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">El lugar ideal para desestresarse, compartir excelentes picadas y reír en el mejor ambiente.</p>
+                    </div>
+                </div>
+
+                <!-- 5. Otro -->
+                <div class="flex items-start space-x-3 p-2 rounded-xl hover:bg-gray-50 transition-colors">
+                    <span class="text-2xl mt-1 shrink-0">✨</span>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm">Otro</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">Cuéntanos tu idea. Diseñamos, coordinamos y adaptamos la parrillada a cualquier tipo de festejo.</p>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <!-- Pie del Modal con Acción de Reserva en WhatsApp -->
+            <div class="p-5 bg-gray-50 border-t">
+                <a href="https://wa.me/573203534880?text=Hola%20El%20Container%2C%20me%20gustar%C3%ADa%20reservar%20para%20un%20evento%20especial.%20Agradezco%20que%20me%20brinden%20informaci%C3%B3n%20sobre%20la%20disponibilidad%20y%20opciones.%20%C2%A1Muchas%20gracias!" target="_blank" rel="noopener" class="block w-full text-center bg-[#690000] hover:bg-[#520000] text-white font-bold py-3.5 rounded-xl active:bg-[#400000] transition-colors shadow-md text-sm uppercase tracking-wider">
+                    🎉 RESERVAR
+                </a>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // --- Lógica para guardar contacto (vCard de El Container actualizada) ---
+    const vCardData = `BEGIN:VCARD
+VERSION:3.0
+N:Container;El;;;
+FN:El Container - Parrillada Bar
+ORG:El Container Parrillada Bar
+TITLE:Parrillada Bar Restaurante
+TEL;TYPE=WORK,VOICE:+573203534880
+TEL;TYPE=CELL,VOICE;PREF=1:+573203534880
+URL:https://iniridacomercial.carrd.co/
+END:VCARD`;
+    
+    const saveContactLink = document.getElementById('saveContact');
+    saveContactLink.setAttribute('href', `data:text/vcard;charset=utf-8,${encodeURIComponent(vCardData)}`);
+    saveContactLink.setAttribute('download', 'ElContainerParrilladaBar.vcf');
+
+
+    // --- Elementos del DOM para Modales (Popups) ---
+    const qrModal = document.getElementById('qrModal');
+    const installModal = document.getElementById('installModal');
+    const servicesModal = document.getElementById('servicesModal');
+    const eventsModal = document.getElementById('eventsModal');
+
+    const shareBtn = document.getElementById('shareBtn');
+    const installTextBtn = document.getElementById('installTextBtn'); 
+    const servicesBtn = document.getElementById('servicesBtn');
+    const eventsBtn = document.getElementById('eventsBtn');
+
+    const closeQrModal = document.getElementById('closeQrModal');
+    const closeInstallModal = document.getElementById('closeInstallModal');
+    const closeServicesModal = document.getElementById('closeServicesModal');
+    const closeEventsModal = document.getElementById('closeEventsModal');
+    
+    const qrCodeImg = document.getElementById('qrCode');
+
+    // Función para deshabilitar el scroll del fondo (body) al abrir modales
+    const disableScroll = () => {
+        document.body.style.overflow = "hidden";
+    };
+
+    // Función para restaurar el scroll del fondo
+    const enableScroll = () => {
+        document.body.style.overflow = "auto";
+    };
+
+    // Abrir modal de QR y generarlo dinámicamente según la URL de la página actual
+    shareBtn.onclick = function() {
+        const url = window.location.href;
+        qrCodeImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(url)}`;
+        qrModal.style.display = "flex";
+        disableScroll();
+    }
+
+    // Abrir modal de instalación de PWA
+    installTextBtn.onclick = () => {
+        installModal.style.display = "flex";
+        disableScroll();
+    }
+
+    // Abrir modal de Servicios (Menú / Carta)
+    servicesBtn.onclick = () => {
+        servicesModal.style.display = "flex";
+        disableScroll();
+    }
+
+    // Abrir modal de Eventos Especiales
+    eventsBtn.onclick = () => {
+        eventsModal.style.display = "flex";
+        disableScroll();
+    }
+
+    // Función global para cerrar todos los modales
+    const closeAll = () => {
+        qrModal.style.display = "none";
+        installModal.style.display = "none";
+        servicesModal.style.display = "none";
+        eventsModal.style.display = "none";
+        enableScroll();
+    }
+
+    // Asignación de cierres
+    closeQrModal.onclick = closeAll;
+    closeInstallModal.onclick = closeAll;
+    closeServicesModal.onclick = closeAll;
+    closeEventsModal.onclick = closeAll;
+
+    // Cerrar al hacer clic fuera del área del modal-content
+    window.onclick = function(event) {
+        if (event.target === qrModal || event.target === installModal || event.target === servicesModal || event.target === eventsModal) {
+            closeAll();
+        }
+    }
+</script>
+</body>
+</html>
